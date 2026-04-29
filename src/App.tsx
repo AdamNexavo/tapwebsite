@@ -12,6 +12,7 @@ import VoorOpdrachtgevers from "./pages/VoorOpdrachtgevers";
 import HorecaCrew from "./pages/HorecaCrew";
 import HospitalityCrew from "./pages/HospitalityCrew";
 import ServiceCrew from "./pages/ServiceCrew";
+import Partners from "./pages/Partners";
 import Contact from "./pages/Contact";
 import Offerte from "./pages/Offerte";
 import Privacyverklaring from "./pages/Privacyverklaring";
@@ -44,6 +45,7 @@ const App = () => (
             <Route path="/horeca-crew" element={<HorecaCrew />} />
             <Route path="/hospitality-crew" element={<HospitalityCrew />} />
             <Route path="/service-crew" element={<ServiceCrew />} />
+            <Route path="/partners" element={<Partners />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/offerte" element={<Offerte />} />
             <Route path="/privacy-verklaring" element={<Privacyverklaring />} />

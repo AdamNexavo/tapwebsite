@@ -40,6 +40,7 @@ const Header = () => {
   const navItems = [
     { name: "Werken bij TAP", href: "https://app.recruitment.fleks.works/172b1913-9407-4035-bc25-95465367e408/apply", isLink: false, isExternal: true },
     { name: "Voor opdrachtgevers", href: "/voor-opdrachtgevers", isLink: true, isExternal: false },
+    { name: "Partners", href: "/partners", isLink: true, isExternal: false },
     { name: "FAQ", href: "/#faq", isLink: false, isExternal: false },
   ];
 
