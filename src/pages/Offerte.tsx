@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { formulierAdres, verstuurFormulier } from "@/lib/consoleFormulier";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
@@ -21,6 +22,9 @@ const Offerte = () => {
   }, []);
 
   const navigate = useNavigate();
+  const geopendOp = useRef(Date.now());
+  const [bezig, setBezig] = useState(false);
+  const [verzendFout, setVerzendFout] = useState("");
   const [formData, setFormData] = useState({
     naam: "",
     bedrijf: "",
@@ -142,29 +146,17 @@ const Offerte = () => {
       return;
     }
 
-    // Create FormData from form
     const form = e.currentTarget as HTMLFormElement;
-    const formDataToSubmit = new FormData(form);
-
-    try {
-      // Submit to Basin
-      const response = await fetch("https://usebasin.com/f/3962e9d6dfa3", {
-        method: "POST",
-        body: formDataToSubmit,
-      });
-
-      if (response.ok) {
-        // Navigate to bedankt page
-        navigate("/bedankt");
-      } else {
-        // Still navigate on error (Basin might have received it)
-        navigate("/bedankt");
-      }
-    } catch (error) {
-      // Even on error, navigate to bedankt (form might have been submitted)
-      console.error("Error submitting form:", error);
-      navigate("/bedankt");
+    setBezig(true);
+    setVerzendFout("");
+    const fout = await verstuurFormulier("aanvraag", form, geopendOp.current);
+    setBezig(false);
+    if (fout) {
+      // Niet naar /bedankt: het is niet aangekomen.
+      setVerzendFout(fout);
+      return;
     }
+    navigate("/bedankt");
   };
 
 
@@ -367,8 +359,12 @@ const Offerte = () => {
 
                 {/* Rechterkant - Formulier */}
                 {!isSubmitted ? (
-                  <form action="https://usebasin.com/f/3962e9d6dfa3" method="POST" onSubmit={handleSubmit} noValidate className="reveal bg-background rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 lg:p-12 shadow-xl border border-border/50">
-                  <input type="hidden" name="_redirect" value="https://www.tapcrew.nl/bedankt" />
+                  <form action={formulierAdres("aanvraag")} method="POST" onSubmit={handleSubmit} noValidate className="reveal bg-background rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 lg:p-12 shadow-xl border border-border/50">
+                  {/* Verborgen veld tegen spam: mensen zien het niet, bots vullen het in. */}
+                  <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                    <label htmlFor="aanvraag-hp">Laat dit veld leeg</label>
+                    <input id="aanvraag-hp" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" defaultValue="" />
+                  </div>
                   <input type="hidden" name="Datum evenement (van)" value={formData.datumVan} />
                   <input type="hidden" name="Datum evenement (tot)" value={formData.datumTot} />
                   <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
@@ -601,14 +597,18 @@ const Offerte = () => {
                     </div>
                   </div>
 
+                  {verzendFout && (
+                    <p role="alert" className="text-sm text-destructive text-center mb-4">{verzendFout}</p>
+                  )}
                   <div className="flex justify-center">
                     <Button
                       type="submit"
                       variant="accent-bottom"
                       size="xl"
                       className="w-full sm:w-auto px-6 sm:px-8 text-sm sm:text-base"
+                      disabled={bezig}
                     >
-                      Verstuur aanvraag
+                      {bezig ? "Versturen…" : "Verstuur aanvraag"}
                     </Button>
                   </div>
                 </form>
