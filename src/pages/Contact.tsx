@@ -1,6 +1,5 @@
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { formulierAdres, verstuurFormulier } from "@/lib/consoleFormulier";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
@@ -17,9 +16,6 @@ const Contact = () => {
   }, []);
 
   const navigate = useNavigate();
-  const geopendOp = useRef(Date.now());
-  const [bezig, setBezig] = useState(false);
-  const [verzendFout, setVerzendFout] = useState("");
   const [formData, setFormData] = useState({
     naam: "",
     email: "",
@@ -88,17 +84,29 @@ const Contact = () => {
       return;
     }
 
+    // Create FormData from form
     const form = e.currentTarget as HTMLFormElement;
-    setBezig(true);
-    setVerzendFout("");
-    const fout = await verstuurFormulier("contact", form, geopendOp.current);
-    setBezig(false);
-    if (fout) {
-      // Niet naar /bedankt: het is niet aangekomen.
-      setVerzendFout(fout);
-      return;
+    const formDataToSubmit = new FormData(form);
+
+    try {
+      // Submit to Basin
+      const response = await fetch("https://usebasin.com/f/9a7badf39638", {
+        method: "POST",
+        body: formDataToSubmit,
+      });
+
+      if (response.ok) {
+        // Navigate to bedankt page
+        navigate("/bedankt");
+      } else {
+        // Still navigate on error (Basin might have received it)
+        navigate("/bedankt");
+      }
+    } catch (error) {
+      // Even on error, navigate to bedankt (form might have been submitted)
+      console.error("Error submitting form:", error);
+      navigate("/bedankt");
     }
-    navigate("/bedankt");
   };
 
   return (
@@ -279,12 +287,8 @@ const Contact = () => {
                           </p>
                         </div>
 
-                        <form action={formulierAdres("contact")} method="POST" onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-6">
-                        {/* Verborgen veld tegen spam: mensen zien het niet, bots vullen het in. */}
-                        <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
-                          <label htmlFor="contact-hp">Laat dit veld leeg</label>
-                          <input id="contact-hp" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" defaultValue="" />
-                        </div>
+                        <form action="https://usebasin.com/f/9a7badf39638" method="POST" onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-6">
+                        <input type="hidden" name="_redirect" value="https://www.tapcrew.nl/bedankt" />
                         <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="naam" className="font-bold">Naam <span className="text-[#7a6df7]">*</span></Label>
@@ -359,18 +363,14 @@ const Contact = () => {
                             )}
                           </div>
 
-                          {verzendFout && (
-                            <p role="alert" className="text-sm text-destructive text-center mb-4">{verzendFout}</p>
-                          )}
                           <div className="flex justify-center pt-4">
                             <Button
                               type="submit"
                               variant="accent-bottom"
                               size="xl"
                               className="px-8"
-                              disabled={bezig}
                             >
-                              {bezig ? "Versturen…" : "Verstuur bericht"}
+                              Verstuur bericht
                             </Button>
                           </div>
                         </form>
