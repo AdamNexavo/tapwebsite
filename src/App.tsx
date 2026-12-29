@@ -7,7 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import Index from "./pages/Index";
-import Aanmelden from "./pages/Aanmelden";
+import Solliciteren from "./pages/Solliciteren";
 import VoorOpdrachtgevers from "./pages/VoorOpdrachtgevers";
 import HorecaCrew from "./pages/HorecaCrew";
 import HospitalityCrew from "./pages/HospitalityCrew";
@@ -40,7 +40,7 @@ const App = () => (
           <RevealOnScroll />
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/aanmelden" element={<Aanmelden />} />
+            <Route path="/solliciteren" element={<Solliciteren />} />
             <Route path="/voor-opdrachtgevers" element={<VoorOpdrachtgevers />} />
             <Route path="/horeca-crew" element={<HorecaCrew />} />
             <Route path="/hospitality-crew" element={<HospitalityCrew />} />
@@ -52,10 +52,12 @@ const App = () => (
             {/* Redirects voor oude URLs */}
             <Route path="/diensten" element={<Navigate to="/voor-opdrachtgevers" replace />} />
             <Route path="/projecten" element={<Navigate to="/" replace />} />
-            <Route path="/werken-bij" element={<Navigate to="/aanmelden" replace />} />
-            <Route path="/vacatures/op-en-afbouw" element={<Navigate to="/aanmelden" replace />} />
-            <Route path="/vacatures/av-technician" element={<Navigate to="/aanmelden" replace />} />
-            <Route path="/vacatures/specialisten" element={<Navigate to="/aanmelden" replace />} />
+            <Route path="/aanmelden" element={<Navigate to="/solliciteren" replace />} />
+            <Route path="/vacatures" element={<Navigate to="/solliciteren" replace />} />
+            <Route path="/werken-bij" element={<Navigate to="/solliciteren" replace />} />
+            <Route path="/vacatures/op-en-afbouw" element={<Navigate to="/solliciteren" replace />} />
+            <Route path="/vacatures/av-technician" element={<Navigate to="/solliciteren" replace />} />
+            <Route path="/vacatures/specialisten" element={<Navigate to="/solliciteren" replace />} />
             <Route path="/privacyverklaring" element={<Navigate to="/privacy-verklaring" replace />} />
             <Route path="/algemene-voorwaarden" element={<AlgemeneVoorwaarden />} />
             <Route path="/bedankt" element={<Bedankt />} />

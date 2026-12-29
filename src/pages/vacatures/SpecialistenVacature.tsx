@@ -521,10 +521,10 @@ const SpecialistenVacature = () => {
                       className="px-8"
                       asChild
                     >
-                      <a href="https://app.recruitment.fleks.works/d6c6c449-5908-42f5-8ee1-6ee0361edb3b/apply">
+                      <Link to="/solliciteren">
                         Solliciteer nu
                         <ArrowRight className="w-5 h-5 ml-2" />
-                      </a>
+                      </Link>
                     </Button>
                   </div>
                 </div>
@@ -627,7 +627,7 @@ const SpecialistenVacature = () => {
                     <p className="text-white/80 text-sm leading-relaxed mb-6 text-center">
                       Klaar voor een nieuwe uitdaging? Solliciteer nu en word onderdeel van ons team!
                     </p>
-                    <a href="https://app.recruitment.fleks.works/d6c6c449-5908-42f5-8ee1-6ee0361edb3b/apply" target="_blank" rel="noopener noreferrer" className="w-full">
+                    <Link to="/solliciteren" className="w-full">
                       <Button
                         variant="accent-bottom"
                         size="xl"
@@ -636,7 +636,7 @@ const SpecialistenVacature = () => {
                         Solliciteer nu
                         <ArrowRight className="w-5 h-5 ml-2" />
                       </Button>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>

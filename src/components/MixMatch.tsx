@@ -112,7 +112,7 @@ const MixMatch = () => {
 
               {/* Button */}
               <div className="pt-4">
-                <a href="https://app.recruitment.fleks.works/172b1913-9407-4035-bc25-95465367e408/apply" target="_blank" rel="noopener noreferrer">
+                <Link to="/solliciteren">
                   <Button
                     variant="accent-bottom"
                     size="xl"
@@ -120,7 +120,7 @@ const MixMatch = () => {
                   >
                     AANMELDEN
                   </Button>
-                </a>
+                </Link>
               </div>
             </div>
 

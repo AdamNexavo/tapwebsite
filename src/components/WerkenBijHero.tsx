@@ -84,7 +84,7 @@ const WerkenBijHero = ({ variant = "homepage" }: WerkenBijHeroProps) => {
                   </Button>
                 </Link>
               ) : (
-                <a href="https://app.recruitment.fleks.works/172b1913-9407-4035-bc25-95465367e408/apply" target="_blank" rel="noopener noreferrer">
+                <Link to="/solliciteren">
                   <Button
                     variant="accent-bottom"
                     size="xl"
@@ -92,7 +92,7 @@ const WerkenBijHero = ({ variant = "homepage" }: WerkenBijHeroProps) => {
                   >
                     TAP ME IN!
                   </Button>
-                </a>
+                </Link>
               )}
             </div>
           </div>

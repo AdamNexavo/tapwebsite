@@ -11,18 +11,23 @@
       "permanent": true
     },
     {
+      "source": "/aanmelden",
+      "destination": "/solliciteren",
+      "permanent": true
+    },
+    {
       "source": "/vacatures",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
       "source": "/vacatures-evenementenbouwer",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
       "source": "/vacatures-avtechnician",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
@@ -32,7 +37,7 @@
     },
     {
       "source": "/werken-bij",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
@@ -52,12 +57,12 @@
     },
     {
       "source": "/en/vacatures/",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
       "source": "/nl/vacatures/",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
@@ -67,7 +72,7 @@
     },
     {
       "source": "/nl/solliciteren/",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
@@ -77,22 +82,22 @@
     },
     {
       "source": "/nl/vacatures-avtechnican/",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
       "source": "/vacatures/op-en-afbouw",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
       "source": "/vacatures/av-technician",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     },
     {
       "source": "/vacatures/specialisten",
-      "destination": "/aanmelden",
+      "destination": "/solliciteren",
       "permanent": true
     }
   ],
