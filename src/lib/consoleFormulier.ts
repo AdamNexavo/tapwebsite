@@ -1,5 +1,5 @@
 /**
- * Formulieren van deze website gaan naar de Crewstars Console (niet meer naar Basin).
+ * Formulieren van deze website gaan naar de Crewstars Console.
  * De Console maakt er een aanvraag van en/of mailt info@tapcrew.nl. De klant krijgt geen mail.
  * Alleen bij { ok: true } gaat de bezoeker naar /bedankt; anders zien ze een foutmelding.
  */
