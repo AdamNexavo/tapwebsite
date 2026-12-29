@@ -96,9 +96,9 @@ const Footer = () => {
                   </Link>
                 </li>
                 <li>
-                  <a href="https://app.recruitment.fleks.works/172b1913-9407-4035-bc25-95465367e408/apply" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-accent transition-colors text-sm sm:text-base">
+                  <Link to="/solliciteren" className="text-white/70 hover:text-accent transition-colors text-sm sm:text-base">
                     Werken bij TAP
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <Link to="/voor-opdrachtgevers" className="text-white/70 hover:text-accent transition-colors text-sm sm:text-base">

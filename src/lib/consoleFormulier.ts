@@ -8,6 +8,9 @@ export const CONSOLE_URL = ((import.meta.env.VITE_CONSOLE_URL as string | undefi
 export type Formulier = "aanvraag" | "contact";
 export const formulierAdres = (formulier: Formulier) => `${CONSOLE_URL}/api/website/tap-crew/${formulier}`;
 
+/** Het sollicitatieformulier van de Console, voor in het iframe op /solliciteren. */
+export const SOLLICITATIE_URL = `${CONSOLE_URL}/solliciteer/tap-crew?embed=1`;
+
 export const FOUT_ALGEMEEN = "Versturen lukt nu even niet. Probeer het later opnieuw of mail ons op info@tapcrew.nl.";
 
 /** Versturen. Geeft null als het gelukt is, anders de melding voor de bezoeker. */

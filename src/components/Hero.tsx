@@ -226,11 +226,11 @@ const Hero = () => {
             topcrew en topbeleving<span className="text-accent">.</span>
           </h1>
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 animate-fade-up delay-200 hero-buttons-container">
-            <a href="https://app.recruitment.fleks.works/172b1913-9407-4035-bc25-95465367e408/apply" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+            <Link to="/solliciteren" className="w-full sm:w-auto">
               <Button variant="hero" size="xl" className="px-6 w-full sm:w-auto hero-button-mobile">
                 Werken bij TAP
               </Button>
-            </a>
+            </Link>
             <Link to="/voor-opdrachtgevers" className="w-full sm:w-auto">
               <Button variant="hero-outline" size="xl" className="px-6 w-full sm:w-auto hero-button-mobile">
                 Voor Opdrachtgevers

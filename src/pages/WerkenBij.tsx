@@ -200,11 +200,7 @@ const WerkenBij = () => {
                   </p>
                   {/* Solliciteer direct knop - alleen zichtbaar op mobile */}
                   <div className="mt-6 sm:hidden">
-                    <a
-                      href="https://app.recruitment.fleks.works/d6c6c449-5908-42f5-8ee1-6ee0361edb3b/apply"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <Link to="/solliciteren">
                       <Button
                         variant="accent-bottom"
                         size="xl"
@@ -213,7 +209,7 @@ const WerkenBij = () => {
                         Solliciteer direct
                         <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
